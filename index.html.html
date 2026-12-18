@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Data KK vs Dapodik - Kelas 6A SDI Al Adab</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #f0f4f8;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 4px 0;
+      color: #0f766e;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+    .info-box {
+      background: #e0f2fe;
+      border-left: 4px solid #0284c7;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: #0f766e;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+    .btn-check { background-color: #0f766e; color: white; }
+    .btn-check:hover { background-color: #115e59; }
+    .btn-wa {
+      background-color: #16a34a;
+      color: white;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .btn-wa:hover { background-color: #15803d; }
+    .btn-copy { background-color: #e2e8f0; color: #334155; margin-top: 8px; }
+    .btn-copy:hover { background-color: #cbd5e1; }
+    #form-section, #result-section { display: none; }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .card-ok { border-left: 5px solid #16a34a; background: #f0fdf4; }
+    .card-diff { border-left: 5px solid #dc2626; background: #fef2f2; }
+    .card-empty { border-left: 5px solid #d97706; background: #fffbeb; }
+    .card-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      color: white;
+      font-weight: 600;
+    }
+    .bg-ok { background: #16a34a; }
+    .bg-diff { background: #dc2626; }
+    .bg-empty { background: #d97706; }
+    .compare { font-size: 0.86rem; line-height: 1.5; }
+    .compare span.lbl { font-weight: 600; color: #475569; }
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Verifikasi Data KK vs Dapodik</h1>
+  <div class="subtitle">Kelas 6A — SDI Al Adab (Persiapan Verval PD & Ijazah)</div>
+
+  <label for="siswa-select">1. Pilih Nama Siswa</label>
+  <select id="siswa-select" onchange="pilihSiswa()">
+    <option value="">-- Silakan Pilih Nama Ananda --</option>
+    <option value="0">1. Abdullah Wijaya</option>
+    <option value="1">2. Abdur Rouf</option>
+    <option value="2">3. Abu Dzar Al Ghifari</option>
+    <option value="3">4. Adam Hamizan Sofyan</option>
+    <option value="4">5. Adnan Al Kahfi</option>
+    <option value="5">6. Ahmad Fahri Fathoni Ikhsan</option>
+    <option value="6">7. Ahsan Umam Mubarok</option>
+    <option value="7">8. Al Ghifari Bilal Saputra</option>
+    <option value="8">9. Althaf Abyudaya Rivai</option>
+    <option value="9">10. Andana Arfan Adiyasa Putra</option>
+    <option value="10">11. Athallah Al Musyaffa Sulistyo</option>
+    <option value="11">12. Ayub Ramdani</option>
+    <option value="12">13. Ayyub Maulana Azfar</option>
+    <option value="13">14. Dhiya Muhammad El Haq</option>
+    <option value="14">15. Faristian Ahza Al Fatih</option>
+    <option value="15">16. Fathan Al Maisan Zhafar</option>
+    <option value="16">17. Galih Nur Cahyono</option>
+    <option value="17">18. Ghathaf Ibni Jonian</option>
+    <option value="18">19. M. Zhafran Khairy Saputra</option>
+    <option value="19">20. Muhammad Ilham</option>
+    <option value="20">21. Muhammad Rasyid Atstsaury</option>
+    <option value="21">22. Rasya Ali Nurdin</option>
+    <option value="22">23. Rasyid Zabran Pratama</option>
+    <option value="23">24. Rizqon Abdullah</option>
+    <option value="24">25. Salman Nadhif Hafidzi</option>
+    <option value="25">26. Syafiq Hamzah</option>
+    <option value="26">27. Zibriel Azka Alghifari</option>
+    <option value="27">28. Zulmi Haidar Arhab</option>
+  </select>
+
+  <div id="form-section">
+    <div class="info-box">
+      <strong>Petunjuk Pengisian:</strong><br>
+      Silakan isi seluruh kolom di bawah ini <strong>PERSIS</strong> sesuai yang tertera pada <strong>Kartu Keluarga (KK)</strong> (perhatikan ejaan, spasi, tanda titik/strip, RT/RW, desa/kelurahan, dan kecamatan).
+    </div>
+
+    <label for="input-nama">Nama Lengkap Siswa (Sesuai KK)</label>
+    <input type="text" id="input-nama" placeholder="Contoh: Abdullah Wijaya">
+
+    <label for="input-alamat">Alamat Lengkap (Sesuai KK)</label>
+    <textarea id="input-alamat" placeholder="Contoh: Perumahan Taman Raya Cikarang A4/16, RT 008/RW 005, Desa Sukaraya, Kec. Karang Bahagia, 17530"></textarea>
+    <div class="hint">Sertakan nama jalan/perumahan, blok/nomor, RT/RW, desa/kelurahan, kecamatan, dan kode pos.</div>
+
+    <label for="input-ayah">Nama Ayah Kandung (Sesuai KK)</label>
+    <input type="text" id="input-ayah" placeholder="Nama lengkap ayah sesuai KK">
+
+    <label for="input-ibu">Nama Ibu Kandung (Sesuai KK)</label>
+    <input type="text" id="input-ibu" placeholder="Nama lengkap ibu sesuai KK">
+
+    <button class="btn-check" onclick="cekData()">Cek Kesesuaian Data</button>
+  </div>
+
+  <div id="result-section">
+    <h3 style="margin: 20px 0 6px 0; font-size: 1.05rem;">Hasil Pengecekan:</h3>
+    <div id="cards-container"></div>
+
+    <a id="wa-link" class="btn-wa" href="#" target="_blank">Kirim Laporan ke WhatsApp Wali Kelas</a>
+    <button class="btn-copy" onclick="salinLaporan()">Salin Teks Laporan (Cadangan)</button>
+  </div>
+
+  <div class="footer-note">
+    Aman & privat: Aplikasi ini tidak menyimpan NIK atau Nomor KK.
+  </div>
+</div>
+
+<script>
+  const WA_NUMBER = "6288213181937";
+
+  const dataDapodik = [
+    {"no": 1, "nama": "Abdullah Wijaya", "alamat": "Perumahan Taman Raya Cikarang A4/16, RT 8/RW 5, Dusun Dusun 3, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SATIH"},
+    {"no": 2, "nama": "Abdur Rouf", "alamat": "Dusun Pahing, RT 4/RW 1, Dusun Dusun Pahing, Jambar, Kec. Nusaherang, 45563", "ayah": "", "ibu": "HEZI SUDIARTI"},
+    {"no": 3, "nama": "Abu Dzar Al Ghifari", "alamat": "Perumahan Puri Cikarang Indah blok E5/7, RT 2/RW 8, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Sri Hartati"},
+    {"no": 4, "nama": "Adam Hamizan Sofyan", "alamat": "Jl. Anggrek 4 blok pg36, RT 12/RW 8, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "Asep Sofyan", "ibu": "Pita Mala"},
+    {"no": 5, "nama": "Adnan Al Kahfi", "alamat": "Perum Puri Nirwana Residences Blok NI No.20, RT 7/RW 8, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SITI FITRINAWATI"},
+    {"no": 6, "nama": "Ahmad Fahri Fathoni Ikhsan", "alamat": "Perum Taman Sakinah Cibitung, RT 0/RW 0, Kertamukti, Kec. Cibitung", "ayah": "Rudi Haryono", "ibu": "Fatimmatur Rohmatin"},
+    {"no": 7, "nama": "Ahsan Umam Mubarok", "alamat": "Jagawana Al-Ikhlas, RT 1/RW 5, Dusun Sukarukun, Sukarukun, Kec. Sukatani, 17630", "ayah": "Amin Mubarok", "ibu": "Aning Meigawati"},
+    {"no": 8, "nama": "Al Ghifari Bilal Saputra", "alamat": "Perum Sukaraya Indah Blok D03 No.22, RT 1/RW 7, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Purwanto", "ibu": "Maya Parlina"},
+    {"no": 9, "nama": "Althaf Abyudaya Rivai", "alamat": "Blok.LL No.35, RT 11/RW 8, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Estu Pamungkas"},
+    {"no": 10, "nama": "Andana Arfan Adiyasa Putra", "alamat": "Perumahan sukaraya indah blok F1 no 01, RT 5/RW 7, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Wiwik Ristyaningsih"},
+    {"no": 11, "nama": "Athallah Al Musyaffa Sulistyo", "alamat": "Jl. Ebony 1, RT 3/RW 10, Dusun PURI CIKARANG HIJAU, Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Sumulyani"},
+    {"no": 12, "nama": "Ayub Ramdani", "alamat": "Pandawa 1, RT 3/RW 8, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Uswatun Khasanah"},
+    {"no": 13, "nama": "Ayyub Maulana Azfar", "alamat": "Jalan formula XIII, RT 1/RW 10, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Eva Nur Fajriah"},
+    {"no": 14, "nama": "Dhiya Muhammad El Haq", "alamat": "Perumahan Puri Nirwana Residences, jl.lavender 3, blok PC no.11, RT 1/RW 9, Dusun Dusun 1, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "LINA ASTUTI"},
+    {"no": 15, "nama": "Faristian Ahza Al Fatih", "alamat": "Jln IKHLAS RAYA 4, RT 4/RW 8, Dusun PURI NIRWANA RESIDENCES, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "DESI RAHMAWATI"},
+    {"no": 16, "nama": "Fathan Al Maisan Zhafar", "alamat": "Jl anggrek 6, RT 12/RW 8, Dusun SUKARAYA, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "MARYATI"},
+    {"no": 17, "nama": "Galih Nur Cahyono", "alamat": "Perumahan puri nirwana residens gang apel blok nb 09 jl. Pilar sukatani, RT 7/RW 9, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Nanti Siti Nurjanah"},
+    {"no": 18, "nama": "Ghathaf Ibni Jonian", "alamat": "Perumahan Grand permata city blok G8 no 3, RT 4/RW 7, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "NADIA PUTRI"},
+    {"no": 19, "nama": "M. Zhafran Khairy Saputra", "alamat": "Perum grand cikarang city,sakura blok j9 no 29, RT 2/RW 7, Karangrahayu, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Neli Naelufar"},
+    {"no": 20, "nama": "Muhammad Ilham", "alamat": "GRAMAPURI PERSADA BLOK K15/8, RT 2/RW 7, Dusun KELURAHAN, SUKAJAYA, Kec. Cibitung, 17520", "ayah": "KUSNADI", "ibu": "ZULFA"},
+    {"no": 21, "nama": "Muhammad Rasyid Atstsaury", "alamat": "Jl. Raya Pule, RT 2/RW 4, Dusun Kp. Pule, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Kiki Dwi Kesumaningsih"},
+    {"no": 22, "nama": "Rasya Ali Nurdin", "alamat": "Perumahan Sukaraya Indah blok A7 no7, RT 10/RW 7, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Eli Purwanti"},
+    {"no": 23, "nama": "Rasyid Zabran Pratama", "alamat": "Perum Sukaraya Indah Blok.B2.No.6, RT 0/RW 0, Sukaraya, Kec. Karang Bahagia", "ayah": "Catur Taliroso", "ibu": "Rima Aprilliyani"},
+    {"no": 24, "nama": "Rizqon Abdullah", "alamat": "kp.kandang, RT 1/RW 6, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Masruroh"},
+    {"no": 25, "nama": "Salman Nadhif Hafidzi", "alamat": "Perumahan Taman Sakinah No 6, RT 2/RW 20, Kertamukti, Kec. Cibitung, 17520", "ayah": "", "ibu": "TYAS DESTI PRIHANDINI"},
+    {"no": 26, "nama": "Syafiq Hamzah", "alamat": "Jl. Kp. Kobak Baya, RT 1/RW 6, Dusun Kp. Kobak Baya, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Erpita Rismarena"},
+    {"no": 27, "nama": "Zibriel Azka Alghifari", "alamat": "Perumahan Sukaraya Indah, RT 10/RW 7, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Yanto", "ibu": "Ita Purnamasari"},
+    {"no": 28, "nama": "Zulmi Haidar Arhab", "alamat": "Perumahan Sukaraya Indah Jl.Perwira 5, RT 1/RW 7, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17520", "ayah": "", "ibu": "Titin Nurhidayah"}
+  ];
+
+  let teksLaporan = "";
+
+  function pilihSiswa() {
+    const val = document.getElementById("siswa-select").value;
+    document.getElementById("result-section").style.display = "none";
+    document.getElementById("input-nama").value = "";
+    document.getElementById("input-alamat").value = "";
+    document.getElementById("input-ayah").value = "";
+    document.getElementById("input-ibu").value = "";
+
+    if (val === "") {
+      document.getElementById("form-section").style.display = "none";
+    } else {
+      document.getElementById("form-section").style.display = "block";
+    }
+  }
+
+  function norm(str) {
+    return str.trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function buatKartu(label, dapoVal, kkVal, isEmptyAllowed) {
+    const container = document.getElementById("cards-container");
+    let statusClass = "";
+    let badgeClass = "";
+    let badgeText = "";
+    let reportLine = "";
+
+    if (dapoVal === "" && isEmptyAllowed) {
+      statusClass = "card-empty";
+      badgeClass = "bg-empty";
+      badgeText = "Kosong di Dapodik";
+      reportLine = `• ${label}: KOSONG di Dapodik\n  Isian KK: ${kkVal}`;
+    } else if (norm(dapoVal) === norm(kkVal)) {
+      statusClass = "card-ok";
+      badgeClass = "bg-ok";
+      badgeText = "Sesuai";
+      reportLine = `• ${label}: SESUAI`;
+    } else {
+      statusClass = "card-diff";
+      badgeClass = "bg-diff";
+      badgeText = "Berbeda";
+      reportLine = `• ${label}: BERBEDA\n  Dapodik: ${dapoVal || "-"}\n  KK: ${kkVal}`;
+    }
+
+    const card = document.createElement("div");
+    card.className = `card ${statusClass}`;
+    card.innerHTML = `
+      <div class="card-title">
+        <span>${label}</span>
+        <span class="badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="compare">
+        <div><span class="lbl">Dapodik:</span> ${dapoVal || "<em>(Kosong)</em>"}</div>
+        <div><span class="lbl">Isian KK:</span> ${kkVal}</div>
+      </div>
+    `;
+    container.appendChild(card);
+    return reportLine;
+  }
+
+  function cekData() {
+    const idx = document.getElementById("siswa-select").value;
+    if (idx === "") return;
+
+    const s = dataDapodik[idx];
+    const inNama = document.getElementById("input-nama").value.trim();
+    const inAlamat = document.getElementById("input-alamat").value.trim();
+    const inAyah = document.getElementById("input-ayah").value.trim();
+    const inIbu = document.getElementById("input-ibu").value.trim();
+
+    if (!inNama || !inAlamat || !inAyah || !inIbu) {
+      alert("Mohon lengkapi ke-4 kolom sesuai Kartu Keluarga terlebih dahulu.");
+      return;
+    }
+
+    document.getElementById("cards-container").innerHTML = "";
+
+    const rNama = buatKartu("Nama Lengkap Siswa", s.nama, inNama, false);
+    const rAlamat = buatKartu("Alamat Lengkap", s.alamat, inAlamat, false);
+    const rAyah = buatKartu("Nama Ayah", s.ayah, inAyah, true);
+    const rIbu = buatKartu("Nama Ibu", s.ibu, inIbu, false);
+
+    teksLaporan =
+`السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
+
+Ustadz, berikut hasil verifikasi data KK vs Dapodik Kelas 6A:
+
+Siswa: ${s.no}. ${s.nama}
+
+${rNama}
+${rAlamat}
+${rAyah}
+${rIbu}
+
+جَزَاكَ اللهُ خَيْرًا`;
+
+    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(teksLaporan)}`;
+    document.getElementById("wa-link").href = waUrl;
+    document.getElementById("result-section").style.display = "block";
+    document.getElementById("result-section").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function salinLaporan() {
+    if (!teksLaporan) return;
+    navigator.clipboard.writeText(teksLaporan).then(() => {
+      alert("Teks laporan berhasil disalin!");
+    }).catch(() => {
+      alert("Gagal menyalin otomatis. Silakan tekan tombol Kirim Laporan ke WhatsApp.");
+    });
+  }
+</script>
+
+</body>
+</html>
