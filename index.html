@@ -30,7 +30,25 @@
       font-size: 0.9rem;
       text-align: center;
       color: #64748b;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+    .faq-top-wrap {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .faq-pill {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 6px 14px;
+      border-radius: 99px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .faq-pill:hover {
+      background: #bae6fd;
     }
     .info-box {
       background: #e0f2fe;
@@ -94,6 +112,22 @@
     .btn-check { background-color: #0f766e; color: white; }
     .btn-check:hover { background-color: #115e59; }
     .btn-check:disabled { background-color: #94a3b8; cursor: not-allowed; }
+    .faq-result-box {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: #475569;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      line-height: 1.5;
+    }
+    .faq-result-box a {
+      color: #0284c7;
+      font-weight: 600;
+      text-decoration: underline;
+    }
     .btn-wa {
       background-color: #16a34a;
       color: white;
@@ -103,7 +137,7 @@
       padding: 12px;
       border-radius: 8px;
       font-weight: 600;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .btn-wa:hover { background-color: #15803d; }
     #siswa-section, #form-section, #result-section { display: none; }
@@ -150,6 +184,10 @@
   <h1>Verifikasi Data KK vs Dapodik</h1>
   <div class="subtitle">Kelas 6 — SDI Al Adab (Persiapan Verval PD & Ijazah)</div>
 
+  <div class="faq-top-wrap">
+    <a href="faq.html" target="_blank" class="faq-pill">❓ Baca Tanya Jawab (FAQ) & Batas Waktu</a>
+  </div>
+
   <label for="kelas-select">1. Pilih Kelas Ananda</label>
   <select id="kelas-select" onchange="pilihKelas()">
     <option value="">-- Silakan Pilih Kelas --</option>
@@ -193,6 +231,11 @@
 
     <h3 style="margin: 18px 0 6px 0; font-size: 1.05rem;">Hasil Pengecekan:</h3>
     <div id="cards-container"></div>
+
+    <div class="faq-result-box">
+      Ada data berwarna <strong>Merah / Oranye</strong>? Tidak perlu panik.<br>
+      <a href="faq.html" target="_blank">Baca penjelasan & solusinya di halaman FAQ →</a>
+    </div>
 
     <a id="wa-link" class="btn-wa" href="#" target="_blank">Konfirmasi ke WhatsApp Wali Kelas</a>
   </div>
@@ -424,7 +467,6 @@
     const statusAyah = cekField("Nama Ayah", s.ayah, inAyah, true);
     const statusIbu = cekField("Nama Ibu", s.ibu, inIbu, false);
 
-    // Siapkan link WhatsApp konfirmasi singkat sesuai nomor walas
     const waNum = WA_WALAS[kelas];
     const pesanWa =
 `السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
@@ -434,7 +476,6 @@ Ana sudah mengisi verifikasi data KK & Dapodik atas nama *${s.nama}* kelas *${ke
 جَزَاكُمُ اللهُ خَيْرًا`;
     document.getElementById("wa-link").href = `https://wa.me/${waNum}?text=${encodeURIComponent(pesanWa)}`;
 
-    // Tampilkan hasil & kirim ke Google Sheets
     const statusBox = document.getElementById("save-status");
     statusBox.className = "save-status status-loading";
     statusBox.textContent = "Menyimpan data ke rekap Google Sheets...";
