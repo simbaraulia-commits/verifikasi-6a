@@ -32,24 +32,6 @@
       color: #64748b;
       margin-bottom: 14px;
     }
-    .faq-top-wrap {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-    .faq-pill {
-      display: inline-block;
-      font-size: 0.85rem;
-      color: #0284c7;
-      background: #e0f2fe;
-      padding: 6px 14px;
-      border-radius: 99px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .faq-pill:hover {
-      background: #bae6fd;
-    }
     .info-box {
       background: #e0f2fe;
       border-left: 4px solid #0284c7;
@@ -113,12 +95,13 @@
     .btn-check:hover { background-color: #115e59; }
     .btn-check:disabled { background-color: #94a3b8; cursor: not-allowed; }
     .faq-result-box {
+      display: none;
       text-align: center;
       margin-top: 14px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: #475569;
       background: #f8fafc;
-      padding: 10px;
+      padding: 12px;
       border-radius: 8px;
       border: 1px dashed #cbd5e1;
       line-height: 1.5;
@@ -132,12 +115,12 @@
       background-color: #16a34a;
       color: white;
       text-decoration: none;
-      display: block;
+      display: none;
       text-align: center;
       padding: 12px;
       border-radius: 8px;
       font-weight: 600;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .btn-wa:hover { background-color: #15803d; }
     #siswa-section, #form-section, #result-section { display: none; }
@@ -184,10 +167,6 @@
   <h1>Verifikasi Data KK vs Dapodik</h1>
   <div class="subtitle">Kelas 6 — SDI Al Adab (Persiapan Verval PD & Ijazah)</div>
 
-  <div class="faq-top-wrap">
-    <a href="faq.html" target="_blank" class="faq-pill">❓ Baca Tanya Jawab (FAQ) & Batas Waktu</a>
-  </div>
-
   <label for="kelas-select">1. Pilih Kelas Ananda</label>
   <select id="kelas-select" onchange="pilihKelas()">
     <option value="">-- Silakan Pilih Kelas --</option>
@@ -232,12 +211,12 @@
     <h3 style="margin: 18px 0 6px 0; font-size: 1.05rem;">Hasil Pengecekan:</h3>
     <div id="cards-container"></div>
 
-    <div class="faq-result-box">
+    <a id="wa-link" class="btn-wa" href="#" target="_blank" onclick="tampilkanFaqSetelahWa()">Konfirmasi ke WhatsApp Wali Kelas</a>
+
+    <div id="faq-box" class="faq-result-box">
       Ada data berwarna <strong>Merah / Oranye</strong>? Tidak perlu panik.<br>
       <a href="faq.html" target="_blank">Baca penjelasan & solusinya di halaman FAQ →</a>
     </div>
-
-    <a id="wa-link" class="btn-wa" href="#" target="_blank">Konfirmasi ke WhatsApp Wali Kelas</a>
   </div>
 
   <div class="footer-note">
@@ -445,6 +424,10 @@
     return statusText;
   }
 
+  function tampilkanFaqSetelahWa() {
+    document.getElementById("faq-box").style.display = "block";
+  }
+
   function cekDanSimpan() {
     const kelas = document.getElementById("kelas-select").value;
     const idx = document.getElementById("siswa-select").value;
@@ -461,6 +444,11 @@
       return;
     }
 
+    const waLink = document.getElementById("wa-link");
+    const faqBox = document.getElementById("faq-box");
+    waLink.style.display = "none";
+    faqBox.style.display = "none";
+
     document.getElementById("cards-container").innerHTML = "";
     const statusNama = cekField("Nama Lengkap Siswa", s.nama, inNama, false);
     const statusAlamat = cekField("Alamat Lengkap", s.alamat, inAlamat, false);
@@ -473,12 +461,16 @@
 
 Ana sudah mengisi verifikasi data KK & Dapodik atas nama *${s.nama}* kelas *${kelas}*.
 
+---
+_Catatan: Jika ada data berwarna Merah/Oranye, tidak perlu panik. Penjelasan & solusinya bisa dibaca di:_
+https://simbaraulia-commits.github.io/verifikasi-kelas6/faq.html
+
 جَزَاكُمُ اللهُ خَيْرًا`;
-    document.getElementById("wa-link").href = `https://wa.me/${waNum}?text=${encodeURIComponent(pesanWa)}`;
+    waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(pesanWa)}`;
 
     const statusBox = document.getElementById("save-status");
     statusBox.className = "save-status status-loading";
-    statusBox.textContent = "Menyimpan data ke rekap Google Sheets...";
+    statusBox.textContent = "Menyimpan data ke rekap Google Sheets... Mohon tunggu sebentar.";
     document.getElementById("result-section").style.display = "block";
     document.getElementById("result-section").scrollIntoView({ behavior: "smooth" });
 
@@ -511,6 +503,7 @@ Ana sudah mengisi verifikasi data KK & Dapodik atas nama *${s.nama}* kelas *${ke
     .then(() => {
       statusBox.className = "save-status status-success";
       statusBox.textContent = "✓ Data berhasil disimpan ke rekap sekolah! Silakan klik tombol WhatsApp di bawah untuk konfirmasi ke wali kelas.";
+      waLink.style.display = "block";
       btn.disabled = false;
     })
     .catch(() => {
