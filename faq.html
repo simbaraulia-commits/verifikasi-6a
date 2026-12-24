@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Verifikasi Data KK & Dapodik - Kelas 6 SDI Al Adab</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 22px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 1.3rem;
+      margin: 0 0 6px 0;
+      color: #0f766e;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .btn-back {
+      display: inline-block;
+      background-color: #0f766e;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-back:hover { background-color: #115e59; }
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: #0f766e; }
+    .category-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0284c7;
+      margin: 20px 0 8px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #e0f2fe;
+    }
+    details {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    details[open] {
+      background: #ffffff;
+      border-color: #94a3b8;
+    }
+    summary {
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #0f172a;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-left: 10px;
+      flex-shrink: 0;
+    }
+    details[open] summary::after {
+      content: "−";
+      color: #dc2626;
+    }
+    .answer {
+      padding: 0 14px 14px 14px;
+      font-size: 0.9rem;
+      color: #334155;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+    }
+    .answer ul {
+      margin: 6px 0 6px 18px;
+      padding: 0;
+    }
+    .answer li { margin-bottom: 4px; }
+    .badge-red {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .badge-orange {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .badge-green {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+    .highlight-box {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 0.87rem;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+    #no-result {
+      display: none;
+      text-align: center;
+      color: #64748b;
+      padding: 20px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Tanya Jawab (FAQ) Verifikasi Data</h1>
+  <div class="subtitle">Persiapan Verval PD & Penerbitan Ijazah — Kelas 6 SDI Al Adab</div>
+
+  <div class="nav-bar">
+    <a href="index.html" class="btn-back">← Kembali ke Halaman Cek Data</a>
+  </div>
+
+  <input type="text" id="searchInput" class="search-box" placeholder="Cari pertanyaan... (contoh: merah, zonasi, ijazah, ayah, februari)" onkeyup="filterFAQ()">
+
+  <div id="faqList">
+
+    <div class="category-title">A. Arti Status Warna & Hasil Pengecekan</div>
+
+    <details class="faq-item">
+      <summary>Mengapa status data saya muncul warna MERAH (Berbeda)? Apakah berbahaya?</summary>
+      <div class="answer">
+        <span class="badge-red">Berbeda</span> <strong>Tidak berbahaya sama sekali</strong>, jadi Ayah/Bunda tidak perlu panik. Status merah hanya menandakan adanya perbedaan penulisan (misalnya beda ejaan huruf, spasi, singkatan jalan, tanda titik, atau format RT/RW) antara isian KK dan data lama di sistem Dapodik. Justru inilah tujuan pengecekan ini: agar kesalahan terdeteksi lebih awal sebelum penerbitan Ijazah.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Mengapa kolom Nama Ayah muncul warna ORANYE (Kosong di Dapodik)?</summary>
+      <div class="answer">
+        <span class="badge-orange">Kosong di Dapodik</span> Itu <strong>bukan kesalahan</strong> dari Ayah/Bunda. Pada file tarikan data pengecekan lama, kolom Nama Ayah memang ada yang belum tampil. Dengan mengisi sesuai KK, sekolah kini memiliki data lengkap untuk diperbarui di sistem Dapodik.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Apa arti status HIJAU (Sesuai)?</summary>
+      <div class="answer">
+        <span class="badge-green">Sesuai</span> Artinya tulisan yang Ayah/Bunda masukkan sudah sama persis dengan data yang tercatat di Dapodik sekolah saat ini.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Perbedaan huruf besar/kecil (kapital) apakah membuat status jadi merah?</summary>
+      <div class="answer">
+        Tidak. Sistem pengecekan sudah mengabaikan perbedaan huruf besar dan kecil. Status merah biasanya muncul karena perbedaan <strong>ejaan huruf, singkatan (misal "Perum" vs "Perumahan", "Jl." vs "Jalan"), tanda baca, atau angka RT/RW</strong>.
+      </div>
+    </details>
+
+    <div class="category-title">B. Dampak pada Ijazah, Dukcapil & Perubahan Data</div>
+
+    <details class="faq-item">
+      <summary>Jika Nama Anak berbeda antara Dapodik dan KK, mana yang akan dipakai di Ijazah?</summary>
+      <div class="answer">
+        Ijazah <strong>wajib mengikuti data resmi Dukcapil (KK & Akta Kelahiran)</strong>. Jika ada perbedaan ejaan antara Dapodik dan KK, operator sekolah akan mengajukan perbaikan di Verval PD agar Dapodik menyesuaikan KK.
+        <div class="highlight-box">
+          <strong>Konsekuensi & Tindakan:</strong> Jika Ayah/Bunda <strong>tidak ingin</strong> nama di Ijazah mengikuti KK saat ini (misalnya ingin memperbaiki ejaan atau menambah/menghapus kata pada nama anak), maka <strong>KK dan Akta Kelahiran harus diubah terlebih dahulu di Disdukcapil</strong>. Setelah KK terbaru terbit, serahkan ke sekolah agar dapat diajukan ke Dapodik sebelum masa penarikan data Ijazah.
+        </div>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kapan batas waktu pengumpulan KK/Akta Kelahiran apabila ada data yang ingin diubah?</summary>
+      <div class="answer">
+        Batas waktu pengumpulan KK atau Akta Kelahiran terbaru adalah <strong>bulan Februari 2027</strong>. Pastikan dokumen perubahan sudah diserahkan ke sekolah paling lambat bulan tersebut agar operator memiliki cukup waktu untuk mengajukan perbaikan sebelum penarikan data Ijazah.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Bagaimana jika Nama Ayah atau Nama Ibu berbeda/kosong di Dapodik?</summary>
+      <div class="answer">
+        Nama orang tua kandung di Ijazah dan Dapodik juga mengacu pada <strong>KK / Akta Kelahiran</strong>. Jika di Dapodik tertulis berbeda atau kosong, cukup pastikan isian di formulir sudah persis sesuai KK terbaru agar operator bisa melengkapi dan memperbaikinya secara kolektif.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Bagaimana jika di KK nama orang tua memakai gelar atau tanda petik/apostrof?</summary>
+      <div class="answer">
+        Untuk penulisan Ijazah dan Dapodik, nama resmi mengikuti yang tertera di <strong>KK/Akta Kelahiran</strong> (umumnya tanpa gelar akademik/keagamaan jika di Akta Kelahiran anak tidak dicantumkan). Pastikan Ayah/Bunda mengetik sesuai tulisan yang tertera di KK agar operator dapat memverifikasi.
+      </div>
+    </details>
+
+    <div class="category-title">C. Alamat KK Luar Daerah & Dampak Zonasi SMP</div>
+
+    <details class="faq-item">
+      <summary>Alamat di KK kami masih di luar kabupaten/provinsi (beda dengan domisili sekarang). Apakah KK harus diubah?</summary>
+      <div class="answer">
+        <strong>Tidak wajib diubah</strong> untuk keperluan administrasi Dapodik atau penerbitan Ijazah. Data tetap valid selama sesuai dengan KK aktif dan tidak menyebabkan <em>residu</em> (gagal padan) di sistem.
+        <ul>
+          <li><strong>Konsekuensi utama:</strong> Berdampak pada <strong>PPDB SMP Negeri jalur zonasi</strong>, karena sistem zonasi menghitung jarak berdasarkan alamat di KK.</li>
+          <li><strong>Jika berencana ke SMP swasta / pesantren / jalur prestasi:</strong> Alamat KK luar daerah biasanya tidak menjadi kendala.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Tindakan:</strong> Cukup isi alamat <strong>sesuai KK yang berlaku saat ini</strong>. Namun jika berencana masuk SMP Negeri jalur zonasi dekat rumah sekarang, silakan pertimbangkan pengurusan pindah domisili/KK ke Disdukcapil lebih awal (umumnya jalur zonasi mensyaratkan KK terbit minimal 1 tahun sebelum pendaftaran).
+        </div>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kami sudah pindah rumah/perumahan baru, tapi KK belum diperbarui. Alamat mana yang harus diisi?</summary>
+      <div class="answer">
+        Silakan isi alamat yang <strong>tertulis di KK yang berlaku saat ini</strong>, karena data Dapodik harus sinkron dengan data resmi Dukcapil. Jika nanti KK baru sudah terbit sebelum Februari 2027, silakan kirimkan foto KK barunya ke wali kelas.
+      </div>
+    </details>
+
+    <div class="category-title">D. Teknis Pengisian, Tindak Lanjut & Keamanan Data</div>
+
+    <details class="faq-item">
+      <summary>Setelah mengisi formulir dan melihat hasilnya, apa yang harus saya lakukan?</summary>
+      <div class="answer">
+        Cukup klik tombol hijau <strong>"Konfirmasi ke WhatsApp Wali Kelas"</strong> yang muncul di halaman hasil. Ayah/Bunda <strong>tidak perlu memperbaiki sendiri</strong>. Data sudah otomatis tersimpan di rekap sekolah. Jika operator membutuhkan foto KK atau Akta Kelahiran sebagai bukti pendukung, wali kelas akan menghubungi Ayah/Bunda secara pribadi.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Saya terlanjur salah ketik saat mengisi formulir tadi, bagaimana?</summary>
+      <div class="answer">
+        Silakan kembali ke halaman cek data dan <strong>isi ulang formulirnya sekali lagi</strong> dengan ejaan yang benar, lalu sampaikan ke wali kelas melalui WhatsApp bahwa isian terbaru adalah data yang benar.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Kapan dan siapa yang akan memperbaiki data yang berbeda tersebut?</summary>
+      <div class="answer">
+        Perbaikan akan dikerjakan secara kolektif oleh <strong>operator sekolah</strong> melalui sistem Dapodik / Verval PD setelah seluruh data kelas 6 terkumpul.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Apakah data yang saya masukkan aman? Mengapa tidak diminta NIK atau Nomor KK?</summary>
+      <div class="answer">
+        <strong>Sangat aman.</strong> Demi menjaga privasi wali murid, aplikasi ini sengaja <strong>tidak meminta dan tidak menyimpan NIK maupun Nomor KK</strong>. Data yang dicek hanya Nama Siswa, Alamat, Nama Ayah, dan Nama Ibu untuk kebutuhan pencocokan penulisan.
+      </div>
+    </details>
+
+  </div>
+
+  <div id="no-result">Tidak ada pertanyaan yang cocok dengan kata kunci tersebut. Silakan coba kata lain atau hubungi wali kelas.</div>
+
+  <div class="footer-note">
+    SDI Al Adab — Pusat Informasi Verifikasi Data Kelas 6
+  </div>
+</div>
+
+<script>
+  function filterFAQ() {
+    const query = document.getElementById("searchInput").value.toLowerCase().trim();
+    const items = document.querySelectorAll(".faq-item");
+    const categories = document.querySelectorAll(".category-title");
+    let visibleCount = 0;
+
+    items.forEach(item => {
+      const text = item.textContent.toLowerCase();
+      if (text.includes(query)) {
+        item.style.display = "block";
+        if (query.length > 0) item.open = true;
+        visibleCount++;
+      } else {
+        item.style.display = "none";
+      }
+    });
+
+    categories.forEach(cat => {
+      cat.style.display = query.length > 0 ? "none" : "block";
+    });
+
+    document.getElementById("no-result").style.display = visibleCount === 0 ? "block" : "none";
+  }
+</script>
+
+</body>
+</html>
