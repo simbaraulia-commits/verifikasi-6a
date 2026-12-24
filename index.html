@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verifikasi Data KK vs Dapodik - Kelas 6A SDI Al Adab</title>
+  <title>Verifikasi Data KK vs Dapodik - Kelas 6 SDI Al Adab</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body {
@@ -38,9 +38,20 @@
       padding: 12px;
       border-radius: 6px;
       font-size: 0.88rem;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       line-height: 1.45;
     }
+    .save-status {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .status-loading { background: #e0f2fe; color: #0369a1; }
+    .status-success { background: #dcfce7; color: #15803d; }
+    .status-error { background: #fee2e2; color: #b91c1c; }
     label {
       display: block;
       font-weight: 600;
@@ -82,6 +93,7 @@
     }
     .btn-check { background-color: #0f766e; color: white; }
     .btn-check:hover { background-color: #115e59; }
+    .btn-check:disabled { background-color: #94a3b8; cursor: not-allowed; }
     .btn-wa {
       background-color: #16a34a;
       color: white;
@@ -91,12 +103,10 @@
       padding: 12px;
       border-radius: 8px;
       font-weight: 600;
-      margin-top: 12px;
+      margin-top: 14px;
     }
     .btn-wa:hover { background-color: #15803d; }
-    .btn-copy { background-color: #e2e8f0; color: #334155; margin-top: 8px; }
-    .btn-copy:hover { background-color: #cbd5e1; }
-    #form-section, #result-section { display: none; }
+    #siswa-section, #form-section, #result-section { display: none; }
     .card {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
@@ -138,49 +148,32 @@
 
 <div class="container">
   <h1>Verifikasi Data KK vs Dapodik</h1>
-  <div class="subtitle">Kelas 6A — SDI Al Adab (Persiapan Verval PD & Ijazah)</div>
+  <div class="subtitle">Kelas 6 — SDI Al Adab (Persiapan Verval PD & Ijazah)</div>
 
-  <label for="siswa-select">1. Pilih Nama Siswa</label>
-  <select id="siswa-select" onchange="pilihSiswa()">
-    <option value="">-- Silakan Pilih Nama Ananda --</option>
-    <option value="0">1. Abdullah Wijaya</option>
-    <option value="1">2. Abdur Rouf</option>
-    <option value="2">3. Abu Dzar Al Ghifari</option>
-    <option value="3">4. Adam Hamizan Sofyan</option>
-    <option value="4">5. Adnan Al Kahfi</option>
-    <option value="5">6. Ahmad Fahri Fathoni Ikhsan</option>
-    <option value="6">7. Ahsan Umam Mubarok</option>
-    <option value="7">8. Al Ghifari Bilal Saputra</option>
-    <option value="8">9. Althaf Abyudaya Rivai</option>
-    <option value="9">10. Andana Arfan Adiyasa Putra</option>
-    <option value="10">11. Athallah Al Musyaffa Sulistyo</option>
-    <option value="11">12. Ayub Ramdani</option>
-    <option value="12">13. Ayyub Maulana Azfar</option>
-    <option value="13">14. Dhiya Muhammad El Haq</option>
-    <option value="14">15. Faristian Ahza Al Fatih</option>
-    <option value="15">16. Fathan Al Maisan Zhafar</option>
-    <option value="16">17. Galih Nur Cahyono</option>
-    <option value="17">18. Ghathaf Ibni Jonian</option>
-    <option value="18">19. M. Zhafran Khairy Saputra</option>
-    <option value="19">20. Muhammad Ilham</option>
-    <option value="20">21. Muhammad Rasyid Atstsaury</option>
-    <option value="21">22. Rasya Ali Nurdin</option>
-    <option value="22">23. Rasyid Zabran Pratama</option>
-    <option value="23">24. Rizqon Abdullah</option>
-    <option value="24">25. Salman Nadhif Hafidzi</option>
-    <option value="25">26. Syafiq Hamzah</option>
-    <option value="26">27. Zibriel Azka Alghifari</option>
-    <option value="27">28. Zulmi Haidar Arhab</option>
+  <label for="kelas-select">1. Pilih Kelas Ananda</label>
+  <select id="kelas-select" onchange="pilihKelas()">
+    <option value="">-- Silakan Pilih Kelas --</option>
+    <option value="6A">Kelas 6A</option>
+    <option value="6B">Kelas 6B</option>
+    <option value="6C">Kelas 6C</option>
+    <option value="6D">Kelas 6D</option>
   </select>
 
+  <div id="siswa-section">
+    <label for="siswa-select">2. Pilih Nama Siswa</label>
+    <select id="siswa-select" onchange="pilihSiswa()">
+      <option value="">-- Silakan Pilih Nama Ananda --</option>
+    </select>
+  </div>
+
   <div id="form-section">
-    <div class="info-box">
+    <div class="info-box" style="margin-top: 16px;">
       <strong>Petunjuk Pengisian:</strong><br>
       Silakan isi seluruh kolom di bawah ini <strong>PERSIS</strong> sesuai yang tertera pada <strong>Kartu Keluarga (KK)</strong> (perhatikan ejaan, spasi, tanda titik/strip, RT/RW, desa/kelurahan, dan kecamatan).
     </div>
 
     <label for="input-nama">Nama Lengkap Siswa (Sesuai KK)</label>
-    <input type="text" id="input-nama" placeholder="Contoh: Abdullah Wijaya">
+    <input type="text" id="input-nama" placeholder="Nama lengkap sesuai KK">
 
     <label for="input-alamat">Alamat Lengkap (Sesuai KK)</label>
     <textarea id="input-alamat" placeholder="Contoh: Perumahan Taman Raya Cikarang A4/16, RT 008/RW 005, Desa Sukaraya, Kec. Karang Bahagia, 17530"></textarea>
@@ -192,15 +185,16 @@
     <label for="input-ibu">Nama Ibu Kandung (Sesuai KK)</label>
     <input type="text" id="input-ibu" placeholder="Nama lengkap ibu sesuai KK">
 
-    <button class="btn-check" onclick="cekData()">Cek Kesesuaian Data</button>
+    <button id="btn-submit" class="btn-check" onclick="cekDanSimpan()">Cek & Simpan Data ke Sekolah</button>
   </div>
 
   <div id="result-section">
-    <h3 style="margin: 20px 0 6px 0; font-size: 1.05rem;">Hasil Pengecekan:</h3>
+    <div id="save-status" class="save-status status-loading">Menyimpan data ke rekap sekolah...</div>
+
+    <h3 style="margin: 18px 0 6px 0; font-size: 1.05rem;">Hasil Pengecekan:</h3>
     <div id="cards-container"></div>
 
-    <a id="wa-link" class="btn-wa" href="#" target="_blank">Kirim Laporan ke WhatsApp Wali Kelas</a>
-    <button class="btn-copy" onclick="salinLaporan()">Salin Teks Laporan (Cadangan)</button>
+    <a id="wa-link" class="btn-wa" href="#" target="_blank">Konfirmasi ke WhatsApp Wali Kelas</a>
   </div>
 
   <div class="footer-note">
@@ -209,40 +203,155 @@
 </div>
 
 <script>
-  const WA_NUMBER = "6288213181937";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyOMrtFWz5UmPKtDs9AtzzME2ynE2-l3DjsqWyh9RXRFskOUWRIH59WuAo3b-yHHmFz/exec";
 
-  const dataDapodik = [
-    {"no": 1, "nama": "Abdullah Wijaya", "alamat": "Perumahan Taman Raya Cikarang A4/16, RT 8/RW 5, Dusun Dusun 3, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SATIH"},
-    {"no": 2, "nama": "Abdur Rouf", "alamat": "Dusun Pahing, RT 4/RW 1, Dusun Dusun Pahing, Jambar, Kec. Nusaherang, 45563", "ayah": "", "ibu": "HEZI SUDIARTI"},
-    {"no": 3, "nama": "Abu Dzar Al Ghifari", "alamat": "Perumahan Puri Cikarang Indah blok E5/7, RT 2/RW 8, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Sri Hartati"},
-    {"no": 4, "nama": "Adam Hamizan Sofyan", "alamat": "Jl. Anggrek 4 blok pg36, RT 12/RW 8, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "Asep Sofyan", "ibu": "Pita Mala"},
-    {"no": 5, "nama": "Adnan Al Kahfi", "alamat": "Perum Puri Nirwana Residences Blok NI No.20, RT 7/RW 8, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SITI FITRINAWATI"},
-    {"no": 6, "nama": "Ahmad Fahri Fathoni Ikhsan", "alamat": "Perum Taman Sakinah Cibitung, RT 0/RW 0, Kertamukti, Kec. Cibitung", "ayah": "Rudi Haryono", "ibu": "Fatimmatur Rohmatin"},
-    {"no": 7, "nama": "Ahsan Umam Mubarok", "alamat": "Jagawana Al-Ikhlas, RT 1/RW 5, Dusun Sukarukun, Sukarukun, Kec. Sukatani, 17630", "ayah": "Amin Mubarok", "ibu": "Aning Meigawati"},
-    {"no": 8, "nama": "Al Ghifari Bilal Saputra", "alamat": "Perum Sukaraya Indah Blok D03 No.22, RT 1/RW 7, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Purwanto", "ibu": "Maya Parlina"},
-    {"no": 9, "nama": "Althaf Abyudaya Rivai", "alamat": "Blok.LL No.35, RT 11/RW 8, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Estu Pamungkas"},
-    {"no": 10, "nama": "Andana Arfan Adiyasa Putra", "alamat": "Perumahan sukaraya indah blok F1 no 01, RT 5/RW 7, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Wiwik Ristyaningsih"},
-    {"no": 11, "nama": "Athallah Al Musyaffa Sulistyo", "alamat": "Jl. Ebony 1, RT 3/RW 10, Dusun PURI CIKARANG HIJAU, Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Sumulyani"},
-    {"no": 12, "nama": "Ayub Ramdani", "alamat": "Pandawa 1, RT 3/RW 8, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Uswatun Khasanah"},
-    {"no": 13, "nama": "Ayyub Maulana Azfar", "alamat": "Jalan formula XIII, RT 1/RW 10, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Eva Nur Fajriah"},
-    {"no": 14, "nama": "Dhiya Muhammad El Haq", "alamat": "Perumahan Puri Nirwana Residences, jl.lavender 3, blok PC no.11, RT 1/RW 9, Dusun Dusun 1, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "LINA ASTUTI"},
-    {"no": 15, "nama": "Faristian Ahza Al Fatih", "alamat": "Jln IKHLAS RAYA 4, RT 4/RW 8, Dusun PURI NIRWANA RESIDENCES, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "DESI RAHMAWATI"},
-    {"no": 16, "nama": "Fathan Al Maisan Zhafar", "alamat": "Jl anggrek 6, RT 12/RW 8, Dusun SUKARAYA, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "MARYATI"},
-    {"no": 17, "nama": "Galih Nur Cahyono", "alamat": "Perumahan puri nirwana residens gang apel blok nb 09 jl. Pilar sukatani, RT 7/RW 9, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Nanti Siti Nurjanah"},
-    {"no": 18, "nama": "Ghathaf Ibni Jonian", "alamat": "Perumahan Grand permata city blok G8 no 3, RT 4/RW 7, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "NADIA PUTRI"},
-    {"no": 19, "nama": "M. Zhafran Khairy Saputra", "alamat": "Perum grand cikarang city,sakura blok j9 no 29, RT 2/RW 7, Karangrahayu, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Neli Naelufar"},
-    {"no": 20, "nama": "Muhammad Ilham", "alamat": "GRAMAPURI PERSADA BLOK K15/8, RT 2/RW 7, Dusun KELURAHAN, SUKAJAYA, Kec. Cibitung, 17520", "ayah": "KUSNADI", "ibu": "ZULFA"},
-    {"no": 21, "nama": "Muhammad Rasyid Atstsaury", "alamat": "Jl. Raya Pule, RT 2/RW 4, Dusun Kp. Pule, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Kiki Dwi Kesumaningsih"},
-    {"no": 22, "nama": "Rasya Ali Nurdin", "alamat": "Perumahan Sukaraya Indah blok A7 no7, RT 10/RW 7, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Eli Purwanti"},
-    {"no": 23, "nama": "Rasyid Zabran Pratama", "alamat": "Perum Sukaraya Indah Blok.B2.No.6, RT 0/RW 0, Sukaraya, Kec. Karang Bahagia", "ayah": "Catur Taliroso", "ibu": "Rima Aprilliyani"},
-    {"no": 24, "nama": "Rizqon Abdullah", "alamat": "kp.kandang, RT 1/RW 6, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Masruroh"},
-    {"no": 25, "nama": "Salman Nadhif Hafidzi", "alamat": "Perumahan Taman Sakinah No 6, RT 2/RW 20, Kertamukti, Kec. Cibitung, 17520", "ayah": "", "ibu": "TYAS DESTI PRIHANDINI"},
-    {"no": 26, "nama": "Syafiq Hamzah", "alamat": "Jl. Kp. Kobak Baya, RT 1/RW 6, Dusun Kp. Kobak Baya, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Erpita Rismarena"},
-    {"no": 27, "nama": "Zibriel Azka Alghifari", "alamat": "Perumahan Sukaraya Indah, RT 10/RW 7, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Yanto", "ibu": "Ita Purnamasari"},
-    {"no": 28, "nama": "Zulmi Haidar Arhab", "alamat": "Perumahan Sukaraya Indah Jl.Perwira 5, RT 1/RW 7, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17520", "ayah": "", "ibu": "Titin Nurhidayah"}
-  ];
+  const WA_WALAS = {
+    "6A": "6288213181937",
+    "6B": "6285710933686",
+    "6C": "6282215045717",
+    "6D": "6282120630732"
+  };
 
-  let teksLaporan = "";
+  const dataDapodik = {
+    "6A": [
+      {"nama": "Abdullah Wijaya", "alamat": "Perumahan Taman Raya Cikarang A4/16, RT 8/RW 5, Dusun Dusun 3, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SATIH"},
+      {"nama": "Abdur Rouf", "alamat": "Dusun Pahing, RT 4/RW 1, Dusun Dusun Pahing, Jambar, Kec. Nusaherang, 45563", "ayah": "", "ibu": "HEZI SUDIARTI"},
+      {"nama": "Abu Dzar Al Ghifari", "alamat": "Perumahan Puri Cikarang Indah blok E5/7, RT 2/RW 8, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Sri Hartati"},
+      {"nama": "Adam Hamizan Sofyan", "alamat": "Jl. Anggrek 4 blok pg36, RT 12/RW 8, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "Asep Sofyan", "ibu": "Pita Mala"},
+      {"nama": "Adnan Al Kahfi", "alamat": "Perum Puri Nirwana Residences Blok NI No.20, RT 7/RW 8, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SITI FITRINAWATI"},
+      {"nama": "Ahmad Fahri Fathoni Ikhsan", "alamat": "Perum Taman Sakinah Cibitung, RT 0/RW 0, Kertamukti, Kec. Cibitung", "ayah": "Rudi Haryono", "ibu": "Fatimmatur Rohmatin"},
+      {"nama": "Ahsan Umam Mubarok", "alamat": "Jagawana Al-Ikhlas, RT 1/RW 5, Dusun Sukarukun, Sukarukun, Kec. Sukatani, 17630", "ayah": "Amin Mubarok", "ibu": "Aning Meigawati"},
+      {"nama": "Al Ghifari Bilal Saputra", "alamat": "Perum Sukaraya Indah Blok D03 No.22, RT 1/RW 7, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Purwanto", "ibu": "Maya Parlina"},
+      {"nama": "Althaf Abyudaya Rivai", "alamat": "Blok.LL No.35, RT 11/RW 8, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Estu Pamungkas"},
+      {"nama": "Andana Arfan Adiyasa Putra", "alamat": "Perumahan sukaraya indah blok F1 no 01, RT 5/RW 7, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Wiwik Ristyaningsih"},
+      {"nama": "Athallah Al Musyaffa Sulistyo", "alamat": "Jl. Ebony 1, RT 3/RW 10, Dusun PURI CIKARANG HIJAU, Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Sumulyani"},
+      {"nama": "Ayub Ramdani", "alamat": "Pandawa 1, RT 3/RW 8, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Uswatun Khasanah"},
+      {"nama": "Ayyub Maulana Azfar", "alamat": "Jalan formula XIII, RT 1/RW 10, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Eva Nur Fajriah"},
+      {"nama": "Dhiya Muhammad El Haq", "alamat": "Perumahan Puri Nirwana Residences, jl.lavender 3, blok PC no.11, RT 1/RW 9, Dusun Dusun 1, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "LINA ASTUTI"},
+      {"nama": "Faristian Ahza Al Fatih", "alamat": "Jln IKHLAS RAYA 4, RT 4/RW 8, Dusun PURI NIRWANA RESIDENCES, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "DESI RAHMAWATI"},
+      {"nama": "Fathan Al Maisan Zhafar", "alamat": "Jl anggrek 6, RT 12/RW 8, Dusun SUKARAYA, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "MARYATI"},
+      {"nama": "Galih Nur Cahyono", "alamat": "Perumahan puri nirwana residens gang apel blok nb 09 jl. Pilar sukatani, RT 7/RW 9, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Nanti Siti Nurjanah"},
+      {"nama": "Ghathaf Ibni Jonian", "alamat": "Perumahan Grand permata city blok G8 no 3, RT 4/RW 7, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "NADIA PUTRI"},
+      {"nama": "M. Zhafran Khairy Saputra", "alamat": "Perum grand cikarang city,sakura blok j9 no 29, RT 2/RW 7, Karangrahayu, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Neli Naelufar"},
+      {"nama": "Muhammad Ilham", "alamat": "GRAMAPURI PERSADA BLOK K15/8, RT 2/RW 7, Dusun KELURAHAN, SUKAJAYA, Kec. Cibitung, 17520", "ayah": "KUSNADI", "ibu": "ZULFA"},
+      {"nama": "Muhammad Rasyid Atstsaury", "alamat": "Jl. Raya Pule, RT 2/RW 4, Dusun Kp. Pule, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Kiki Dwi Kesumaningsih"},
+      {"nama": "Rasya Ali Nurdin", "alamat": "Perumahan Sukaraya Indah blok A7 no7, RT 10/RW 7, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Eli Purwanti"},
+      {"nama": "Rasyid Zabran Pratama", "alamat": "Perum Sukaraya Indah Blok.B2.No.6, RT 0/RW 0, Sukaraya, Kec. Karang Bahagia", "ayah": "Catur Taliroso", "ibu": "Rima Aprilliyani"},
+      {"nama": "Rizqon Abdullah", "alamat": "kp.kandang, RT 1/RW 6, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Masruroh"},
+      {"nama": "Salman Nadhif Hafidzi", "alamat": "Perumahan Taman Sakinah No 6, RT 2/RW 20, Kertamukti, Kec. Cibitung, 17520", "ayah": "", "ibu": "TYAS DESTI PRIHANDINI"},
+      {"nama": "Syafiq Hamzah", "alamat": "Jl. Kp. Kobak Baya, RT 1/RW 6, Dusun Kp. Kobak Baya, Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Erpita Rismarena"},
+      {"nama": "Zibriel Azka Alghifari", "alamat": "Perumahan Sukaraya Indah, RT 10/RW 7, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Yanto", "ibu": "Ita Purnamasari"},
+      {"nama": "Zulmi Haidar Arhab", "alamat": "Perumahan Sukaraya Indah Jl.Perwira 5, RT 1/RW 7, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17520", "ayah": "", "ibu": "Titin Nurhidayah"}
+    ],
+    "6B": [
+      {"nama": "Ahmad Syafiq Firmansyah", "alamat": "Perum Griya karang Rahayu Blok B6 No 9, RT 3/RW 4, Karangrahayu, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Dewi Nuraeni"},
+      {"nama": "Ahza Fachry Alfatih", "alamat": "Baladewa IV, RT 1/RW 28, Karangraharja, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Partini"},
+      {"nama": "Ali Al Ghazali", "alamat": "PERUM GRAMAPURI BLOK J8 /57, RT 3/RW 9, SUKAJAYA, Kec. Cibitung", "ayah": "SARTONO", "ibu": "PUJI PURWANTI"},
+      {"nama": "Alkhalifi Zikri Hamizan", "alamat": "GG Jeruk Blok NB 35, RT 7/RW 8, Dusun Dusun 1, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Mulyani"},
+      {"nama": "Althaf At Thariq Sulistiyono", "alamat": "Perum. Puri nirwana residences, blok QO 5, RT 3/RW 8, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Siti Mariana Ulfah"},
+      {"nama": "Arkan Astar Khoirurrijal", "alamat": "Perum Puri Nirwana Residences blok ML 05, RT 10/RW 8, Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "HERNI CIPTA PADU LESTARI"},
+      {"nama": "Azwar Aqila Rabbani", "alamat": "Puri Cikarang Hijau Jl. Mangga I B/C-1/17, RT 5/RW 10, Dusun Karangasih, Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "SRI WAHYUNINGSIH"},
+      {"nama": "Azzam Abdillah Setiawan", "alamat": "Sunan Bonang 3, RT 13/RW 8, Dusun Sukaraya, Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "SITI ROFI'AH"},
+      {"nama": "Bryan Raya Hermawan", "alamat": "Perum. Villa lintas asih blok B/1, RT 4/RW 8, Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "RITA YULIANA SUNARYA"},
+      {"nama": "Ghani Abdul Mu'thi", "alamat": "Grand permata city blok h7 no6, RT 1/RW 7, Desa/Kel. Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "Indra Sugara", "ibu": "Paridah"},
+      {"nama": "Hannan Ibrahim", "alamat": "Jl.Al Ikhlas, RT 1/RW 5, Dusun Kp. Jagawana, Desa/Kel. Sukamanah, Kec. Sukatani, 17630", "ayah": "", "ibu": "INDRIYANTI"},
+      {"nama": "Imam Musyaffa", "alamat": "Jl. EDELWEIS 7, RT 3/RW 10, Dusun GRAMAPURI PERSADA BLOK E 11/12, Sukajaya, Kec. Cibitung, 17520", "ayah": "", "ibu": "NURUL HIDAYATI"},
+      {"nama": "M. Arkana Khair Najiib", "alamat": "PERUM GRAMAPURI PERSADA BLOK I3 NO.1, RT 3/RW 10, Dusun WANGKAL, Sukajaya, Kec. Cibitung, 17520", "ayah": "", "ibu": "INA RENIASIH"},
+      {"nama": "Muhamad Jafran", "alamat": "PERUM PURI CIKARANG ASRI, RT 5/RW 6, Desa/Kel. Sukarukun, Kec. Sukatani", "ayah": "SURYANA", "ibu": "DEYSI NATALIA T"},
+      {"nama": "Muhammad Abdurrahman Al Faqh", "alamat": "PERUM SUKARAYA INDAH BLOK A3/12, RT 4/RW 1, Desa/Kel. Sukaraya, Kec. Karang Bahagia", "ayah": "MACHMUDIN", "ibu": "YULIATIN"},
+      {"nama": "Muhammad Abyaz Al Fajr", "alamat": "Jalan Pinus 4, RT 2/RW 13, Sukajaya, Kec. Cibitung, 17520", "ayah": "FADJAR ISTIADI", "ibu": "RIZKI RAHMALIA DITA"},
+      {"nama": "Muhammad Arisman Alfahri", "alamat": "Perum sukaraya indah blok D 17/12, RT 2/RW 7, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17350", "ayah": "", "ibu": "Ani Andini"},
+      {"nama": "Muhammad Daffa Al Hafidzh", "alamat": "JALAN RAYA PILAR SUKATANI, RT 3/RW 7, Dusun KARANGANYAR, KARANGANYAR, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "OKI DEWI JAYANTI"},
+      {"nama": "Muhammad Fakhri Alzam", "alamat": "Jl. Garuda 1, RT 4/RW 8, Desa/Kel. Sukamanah, Kec. Sukatani, 17631", "ayah": "", "ibu": "IRMAWATI"},
+      {"nama": "Muhammad Ghaaziy Al Fateeh", "alamat": "Perumahan Taman Raya Cikarang Blok B 10 No. 8, RT 9/RW 5, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Sri Aryati"},
+      {"nama": "Muhammad Raihan Alfarizky", "alamat": "Jalan Pinus, RT 3/RW 13, Sukajaya, Kec. Cibitung, 17520", "ayah": "", "ibu": "Dina Novita Sari"},
+      {"nama": "Musa Abdillah Imamusyarif", "alamat": "Perum. Sukaraya Indah, RT 3/RW 7, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Fitri Lestari"},
+      {"nama": "Nabhan Ghani Miardi", "alamat": "PERUM PURI NIRWANA RESIDENCE, BLOK PI.20, RT 12/RW 8, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SUMIYATI"},
+      {"nama": "Padrevian Hanafi Miftakhurrayyan", "alamat": "PERUM. GREEN SENTOSA ASRI BLOK C NO.2, RT 19/RW 6, Dusun BLOKANG, Desa/Kel. Karangsentosa, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "MURTI RAHAYUNINGSIH"},
+      {"nama": "Panji Asmoro Putra Sugiarto", "alamat": "Perum Sukaraya Indah Jl. Kakap XV Blok E30 no 2, RT 4/RW 7, Dusun Sukaraya, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Wahyu Di Enggar Wijayanti"},
+      {"nama": "Rafi Setiawan", "alamat": "Kp. Kandang, RT 3/RW 6, Dusun 3, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Yanih"},
+      {"nama": "Rakha Oka Prawira", "alamat": "Grand Permata City H4/10, RT 1/RW 7, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Rizky Ayu Aprilianty"},
+      {"nama": "Sayyid Muhammad Yusuf Siregar", "alamat": "Kampung Jatimulya, RT 1/RW 7, Desa/Kel. Pasirgombong, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Asfiah"},
+      {"nama": "Yazid Az Zubair", "alamat": "PERUM GRAMAPURI PERSADA BLOK O1 NO 5, RT 1/RW 12, SUKAJAYA, Kec. Cibitung, 17520", "ayah": "AMIR MUSTOFA", "ibu": "ELIAH"}
+    ],
+    "6C": [
+      {"nama": "Adzkia Rumaisha", "alamat": "Gramapuri Persada i2 no 46, RT 5/RW 10, Dusun Sukajaya, Sukajaya, Kec. Cibitung, 17520", "ayah": "", "ibu": "Siti Nurbaeti"},
+      {"nama": "Adzra Zaara Shiba", "alamat": "Jalan mawar 1, RT 4/RW 14, Dusun Sukajaya, Sukajaya, Kec. Cibitung, 17520", "ayah": "", "ibu": "Eka Windi Yuliastuti"},
+      {"nama": "Agni Khaira", "alamat": "Jln Swadaya, RT 3/RW 6, Dusun Kp Kandang, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "Yana Hardiyana", "ibu": "Ella Melani"},
+      {"nama": "Aisyah Labibah", "alamat": "Gang Matahari blok c11 no 19, RT 1/RW 11, Dusun Perumahan griya mahakarya, Desa/Kel. Sukamanah, Kec. Sukatani, 17631", "ayah": "", "ibu": "Kinkin Nurlela"},
+      {"nama": "Aisyah Rahmania", "alamat": "Perumahan Karang Anyar Blok C19 NO11, RT 0/RW 0, Desa/Kel. Karanganyar, Kec. Karang Bahagia", "ayah": "Armansyah", "ibu": "Rita silpia"},
+      {"nama": "Aisyah Tasmira Azzahra", "alamat": "Perumahan grand permata city blok i 6 no 7, RT 0/RW 0, Dusun Karang Setia, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Lindawati"},
+      {"nama": "Alinka Putri Savanna", "alamat": "Jalan Al Ikhlas Raya, RT 8/RW 8, Dusun Sukaraya, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17135", "ayah": "", "ibu": "Felly Nuraisah Aprianti"},
+      {"nama": "Anan Dhiya Faosa", "alamat": "Telaga Pesona Blok N4/5, RT 11/RW 17, Telaga Murni, Kec. Cikarang Barat", "ayah": "", "ibu": "Nurul Hidayati"},
+      {"nama": "Ashfa Sofia Salmah", "alamat": "Jl. Kampung kandang, RT 10/RW 5, Dusun Kampung Kandang, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "Ardi Riyanto", "ibu": "Cici Angelina"},
+      {"nama": "Asmatiara Khaira Lubna", "alamat": "PERUM GRAND PERMATA CITY BLOK G6 NO. 3, RT 4/RW 7, Desa/Kel. Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "NUROKHIMAH ALIYAS SINTIA MAWARDIASIH"},
+      {"nama": "Azzahra Lathifah Alfathunisa", "alamat": "PERUM SUKARAYA INDAH BLOK A8, RT 5/RW 3, Sukaraya, Kec. Karang Bahagia", "ayah": "WAHYU AUDISTAMA PRAYUDA", "ibu": "PIPIT FITRIYAH"},
+      {"nama": "Dzakiyyah Talita Sakhi", "alamat": "Jl Raya Pule, perbatasan Tugu Bang Salim., RT 2/RW 4, Dusun Kp. PULE, Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Sugiarti"},
+      {"nama": "Faida Alka Annaila", "alamat": "BLOK LJ NO.13, RT 11/RW 8, Sukaraya, Kec. Karang Bahagia, 17521", "ayah": "", "ibu": "DWI ANITA"},
+      {"nama": "Ghazia Nayla Putri", "alamat": "KP.ELO, RT 1/RW 3, Dusun 1, Desa/Kel. Sukamanah, Kec. Sukatani, 17633", "ayah": "", "ibu": "Windi Astuti"},
+      {"nama": "Hafshoh Rasyuqo", "alamat": "Kp.Pilar Barat, RT 3/RW 5, Dusun Kp.Pilar Barat, Desa/Kel. Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Wiwin Sariningsih"},
+      {"nama": "Hilarry Nadhif Editalubi", "alamat": "JL. IKHLAS III, RT 8/RW 8, Dusun SUKARAYA, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "DEVY PURBASARI"},
+      {"nama": "Khaira Fayyola Nadhifa", "alamat": "Perumahan pilar mas asri Blok D1 No 2, RT 10/RW 5, Dusun Kp Kandang, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "DEWI SUBADRA"},
+      {"nama": "Khansa Syakira", "alamat": "BINTARA II, RT 2/RW 7, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17831", "ayah": "", "ibu": "ARYUNI"},
+      {"nama": "Mirza Alfi Anindita", "alamat": "Jl.Rubby, RT 7/RW 9, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "DWI HARYANTI"},
+      {"nama": "Nadhira Qonita", "alamat": "Perumahan sukaraya indah blok AB 4 no 12a, RT 9/RW 7, Dusun Sukaraya, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Siti Fauziyah Laela"},
+      {"nama": "Naura Nadhifa Akmal", "alamat": "Jln lavender perumahan Villakencana cikarang blok aa3no 7 desa sukajadi kecamat, RT 1/RW 8, Desa/Kel. Sukajadi, Kec. Sukakarya, 17630", "ayah": "", "ibu": "YANSIH SUWITRI"},
+      {"nama": "Nayla Zahratussyta Arfhasy", "alamat": "K.H Asnawi, RT 1/RW 17, Sukajaya, Kec. Cibitung, 17520", "ayah": "", "ibu": "Andri Nugraeni"},
+      {"nama": "Raysha Fazila Alifadhany", "alamat": "Perumahan Pilar Mas Asri Blok D5 no 5, RT 10/RW 5, Dusun Sukaraya, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Dewi Juliawati"},
+      {"nama": "Shofiyah Alkarimah", "alamat": "Perumahan taman sakinah cibitung no.59, RT 2/RW 20, Dusun Kp.kranji, Kertamukti, Kec. Cibitung, 17520", "ayah": "", "ibu": "Sri Mulyani"},
+      {"nama": "Syafira Khairunnisa", "alamat": "Perum. SUKARAYA INDAH. JL.RUBY X BLOK AB9 NO.4, RT 9/RW 7, Desa/Kel. Karanganyar, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Nesih Komalasari"},
+      {"nama": "Zhafira Maulida Hasanah", "alamat": "Perumahan Sukaraya Indah Blok AB7 no 19, RT 9/RW 7, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Neti Dwi Restuningsih"}
+    ],
+    "6D": [
+      {"nama": "Aisyah Chelsea Nindyas Azahro", "alamat": "Perum Taman Rahmani, Kertamukti, Kec. Cibitung, 17525", "ayah": "Agus Purnomo", "ibu": "Sartun"},
+      {"nama": "Aisyah Farhana Irawan", "alamat": "Perumahan Grand Permata City Blok I2 nomer 12A, RT 0/RW 0, Desa/Kel. Sukaraya, Kec. Karang Bahagia", "ayah": "Dodi Irawan", "ibu": "Najariah"},
+      {"nama": "Aisyah Hasna Shofiyah", "alamat": "Jln.Baladewa Xll, RT 4/RW 28, Dusun Perum.Grand Cikarang city,cluster sakura blok G14 no 12, Karangraharja, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Titin"},
+      {"nama": "Aisyah Salsabila Rahmania", "alamat": "Yudistira 4, RT 8/RW 25, Karangraharja, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Eni Ramayani"},
+      {"nama": "Athaleta Zafarani Alzena", "alamat": "PERUM SUKARAYA INDAH, RT 1/RW 5, Desa/Kel. Sukaraya, Kec. Karang Bahagia", "ayah": "AGUS RIAWAN", "ibu": "NENY RAHMAWATI"},
+      {"nama": "Athiya Tsany Ufaira Saharany", "alamat": "Puri Cikarang Hijau Blok F4 No.11, RT 6/RW 10, Dusun Karangasih, Karangasih, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Intarti"},
+      {"nama": "Avira Hamda Sakhia", "alamat": "GRIYA MAHAKARYA RESIDENCE Gg.Edelweis Blok.C10 No.48, RT 3/RW 11, Desa/Kel. Sukamanah, Kec. Sukatani, 17360", "ayah": "", "ibu": "NOVIA ARBA"},
+      {"nama": "Cordelia Khansa Rafani", "alamat": "Perum Nirwana residances blok NF No.25, RT 9/RW 8, Desa/Kel. Sukaraya, Kec. Karang Bahagia", "ayah": "Saipul Anwar", "ibu": "RENI OKTAVIANI"},
+      {"nama": "Delisha Riyanti Karunia Dewi", "alamat": "Perum Grand Cikarang City Blok B.9/36, RT 67/RW 25, Karangraharja, Kec. Cikarang Utara, 17839", "ayah": "Pajar Subangun", "ibu": "Ayesha Arumningtyas"},
+      {"nama": "Hanum Azalia Suberkah", "alamat": "Perumahan griya Hasanah warung kacung blok c9 Rt. 03 Rw. 05, RT 3/RW 5, Dusun Warung Kacung, Desa/Kel. Karanganyar, Kec. Karang Bahagia, 17350", "ayah": "Dody Suberkah", "ibu": "Endang Sulissetyowati"},
+      {"nama": "Inaya Dzakira", "alamat": "Jln.asoka, RT 37/RW 16, Dusun Karang raharja, Desa/Kel. Karangraharja, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "Istikomah"},
+      {"nama": "Medina Adia Khumaira", "alamat": "Perum Puri Cikarang asri H1 no 10, RT 2/RW 6, Dusun Jagawana, Desa/Kel. Sukarukun, Kec. Sukatani, 17637", "ayah": "", "ibu": "Wahyu Indriani"},
+      {"nama": "Nadia Farah Krestianto", "alamat": "KP JATI, RT 3/RW 6, Dusun Jl. Kp. Kandang, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17530", "ayah": "KIKI KRESTIANTO", "ibu": "SRI PURWATI"},
+      {"nama": "Oktafiani Azzahra", "alamat": "PERUM GRAMAPURI PERSADA BLOK P.24 NO.2, RT 10/RW 13, SUKAJAYA, Kec. Cibitung, 17520", "ayah": "", "ibu": "MAYA ANDRIANI"},
+      {"nama": "Radea Ayudia Shabira", "alamat": "JALAN UJUNG PERUM GRAND PERMATA CITY BLOK H8 /12A, RT 1/RW 7, Dusun PERUM GRAND PERMATA CITY, Desa/Kel. Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "SUTARTI"},
+      {"nama": "Sabiyyah Nada Khalisa", "alamat": "PERUM SUKARAYA INDAH, RT 3/RW 7, SUKARAYA, Kec. Karang Bahagia", "ayah": "IJAL ROJALI", "ibu": "DESI SHINTAWATI SUSANTI"},
+      {"nama": "Salsabila", "alamat": "Jl. Wijaya Baru Raya, RT 7/RW 2, Jaka Sampurna, Kec. Bekasi Barat, 17145", "ayah": "", "ibu": "Dina Yuliana"},
+      {"nama": "Senandung Nacita", "alamat": "Kp.kandang, RT 4/RW 6, Dusun Dusun 3, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17528", "ayah": "", "ibu": "Fitria Rami"},
+      {"nama": "Shafura Huwaida", "alamat": "Perum Grand Cikarang City cluster SAKURA BLOK H6 NO 15.Jalan punakawan v, RT 2/RW 30, Dusun Karang raharja, Desa/Kel. Karangraharja, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "RISKHA FEDHITA"},
+      {"nama": "Siti Aisyah", "alamat": "jln.Raya sukatani/blokang, RT 4/RW 6, Desa/Kel. Karanganyar, Kec. Karang Bahagia, 17529", "ayah": "", "ibu": "NURLELA"},
+      {"nama": "Talitha Ashilah", "alamat": "Blok E 30 no 5, RT 4/RW 7, Desa/Kel. Sukaraya, Kec. Karang Bahagia, 17535", "ayah": "", "ibu": "Yuliana"},
+      {"nama": "Thafana Khairunnisa", "alamat": "PERUMAHAN GRAND CIKARANG CITY BLOK F32 NO 12A, RT 21/RW 12, Dusun KARANGRAHARJA, KARANGRAHARJA, Kec. Cikarang Utara, 17530", "ayah": "", "ibu": "SRI RAHAYU"},
+      {"nama": "Tsany Izza Khoirunnisa", "alamat": "Jalan Bima f16/3 GCC, RT 18/RW 11, Desa/Kel. Karangraharja, Kec. Cikarang Utara, 17530", "ayah": "Dedik Dahristawa", "ibu": "Yuliawati"},
+      {"nama": "Yafia Araminta Raynor", "alamat": "Jl raya pule, RT 1/RW 3, Dusun Kp pule, Desa/Kel. Karangsetia, Kec. Karang Bahagia, 17530", "ayah": "", "ibu": "Yetik Nurwanti"},
+      {"nama": "Zahra Diyaembun Sulistiawan", "alamat": "Jl.iksora, RT 9/RW 10, SUKAJAYA, Kec. Cibitung, 17520", "ayah": "MOH.RINDHO SULISTIAWAN", "ibu": "ANGGUN DYAH DESIANA"},
+      {"nama": "Zaskia Almira Yudiana", "alamat": "Perum Villa Bekasi Indah I Blok C 5 No 15, RT 10/RW 12, Desa/Kel. Mangunjaya, Kec. Tambun Selatan", "ayah": "yudiana", "ibu": "Maryatini Berliani"}
+    ]
+  };
+
+  function pilihKelas() {
+    const kelas = document.getElementById("kelas-select").value;
+    const siswaSelect = document.getElementById("siswa-select");
+    siswaSelect.innerHTML = '<option value="">-- Silakan Pilih Nama Ananda --</option>';
+
+    document.getElementById("form-section").style.display = "none";
+    document.getElementById("result-section").style.display = "none";
+
+    if (kelas && dataDapodik[kelas]) {
+      dataDapodik[kelas].forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = s.nama;
+        siswaSelect.appendChild(opt);
+      });
+      document.getElementById("siswa-section").style.display = "block";
+    } else {
+      document.getElementById("siswa-section").style.display = "none";
+    }
+  }
 
   function pilihSiswa() {
     const val = document.getElementById("siswa-select").value;
@@ -252,39 +361,29 @@
     document.getElementById("input-ayah").value = "";
     document.getElementById("input-ibu").value = "";
 
-    if (val === "") {
-      document.getElementById("form-section").style.display = "none";
-    } else {
-      document.getElementById("form-section").style.display = "block";
-    }
+    document.getElementById("form-section").style.display = val === "" ? "none" : "block";
   }
 
   function norm(str) {
-    return str.trim().replace(/\s+/g, " ").toLowerCase();
+    return (str || "").trim().replace(/\s+/g, " ").toLowerCase();
   }
 
-  function buatKartu(label, dapoVal, kkVal, isEmptyAllowed) {
+  function cekField(label, dapoVal, kkVal, isEmptyAllowed) {
     const container = document.getElementById("cards-container");
-    let statusClass = "";
-    let badgeClass = "";
-    let badgeText = "";
-    let reportLine = "";
+    let statusClass = "", badgeClass = "", statusText = "";
 
     if (dapoVal === "" && isEmptyAllowed) {
       statusClass = "card-empty";
       badgeClass = "bg-empty";
-      badgeText = "Kosong di Dapodik";
-      reportLine = `• ${label}: KOSONG di Dapodik\n  Isian KK: ${kkVal}`;
+      statusText = "Kosong di Dapodik";
     } else if (norm(dapoVal) === norm(kkVal)) {
       statusClass = "card-ok";
       badgeClass = "bg-ok";
-      badgeText = "Sesuai";
-      reportLine = `• ${label}: SESUAI`;
+      statusText = "Sesuai";
     } else {
       statusClass = "card-diff";
       badgeClass = "bg-diff";
-      badgeText = "Berbeda";
-      reportLine = `• ${label}: BERBEDA\n  Dapodik: ${dapoVal || "-"}\n  KK: ${kkVal}`;
+      statusText = "Berbeda";
     }
 
     const card = document.createElement("div");
@@ -292,7 +391,7 @@
     card.innerHTML = `
       <div class="card-title">
         <span>${label}</span>
-        <span class="badge ${badgeClass}">${badgeText}</span>
+        <span class="badge ${badgeClass}">${statusText}</span>
       </div>
       <div class="compare">
         <div><span class="lbl">Dapodik:</span> ${dapoVal || "<em>(Kosong)</em>"}</div>
@@ -300,14 +399,15 @@
       </div>
     `;
     container.appendChild(card);
-    return reportLine;
+    return statusText;
   }
 
-  function cekData() {
+  function cekDanSimpan() {
+    const kelas = document.getElementById("kelas-select").value;
     const idx = document.getElementById("siswa-select").value;
-    if (idx === "") return;
+    if (!kelas || idx === "") return;
 
-    const s = dataDapodik[idx];
+    const s = dataDapodik[kelas][idx];
     const inNama = document.getElementById("input-nama").value.trim();
     const inAlamat = document.getElementById("input-alamat").value.trim();
     const inAyah = document.getElementById("input-ayah").value.trim();
@@ -319,38 +419,63 @@
     }
 
     document.getElementById("cards-container").innerHTML = "";
+    const statusNama = cekField("Nama Lengkap Siswa", s.nama, inNama, false);
+    const statusAlamat = cekField("Alamat Lengkap", s.alamat, inAlamat, false);
+    const statusAyah = cekField("Nama Ayah", s.ayah, inAyah, true);
+    const statusIbu = cekField("Nama Ibu", s.ibu, inIbu, false);
 
-    const rNama = buatKartu("Nama Lengkap Siswa", s.nama, inNama, false);
-    const rAlamat = buatKartu("Alamat Lengkap", s.alamat, inAlamat, false);
-    const rAyah = buatKartu("Nama Ayah", s.ayah, inAyah, true);
-    const rIbu = buatKartu("Nama Ibu", s.ibu, inIbu, false);
-
-    teksLaporan =
+    // Siapkan link WhatsApp konfirmasi singkat sesuai nomor walas
+    const waNum = WA_WALAS[kelas];
+    const pesanWa =
 `السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ
 
-Ustadz, berikut hasil verifikasi data KK vs Dapodik Kelas 6A:
+Ana sudah mengisi verifikasi data KK & Dapodik atas nama *${s.nama}* kelas *${kelas}*.
 
-Siswa: ${s.no}. ${s.nama}
+جَزَاكُمُ اللهُ خَيْرًا`;
+    document.getElementById("wa-link").href = `https://wa.me/${waNum}?text=${encodeURIComponent(pesanWa)}`;
 
-${rNama}
-${rAlamat}
-${rAyah}
-${rIbu}
-
-جَزَاكَ اللهُ خَيْرًا`;
-
-    const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(teksLaporan)}`;
-    document.getElementById("wa-link").href = waUrl;
+    // Tampilkan hasil & kirim ke Google Sheets
+    const statusBox = document.getElementById("save-status");
+    statusBox.className = "save-status status-loading";
+    statusBox.textContent = "Menyimpan data ke rekap Google Sheets...";
     document.getElementById("result-section").style.display = "block";
     document.getElementById("result-section").scrollIntoView({ behavior: "smooth" });
-  }
 
-  function salinLaporan() {
-    if (!teksLaporan) return;
-    navigator.clipboard.writeText(teksLaporan).then(() => {
-      alert("Teks laporan berhasil disalin!");
-    }).catch(() => {
-      alert("Gagal menyalin otomatis. Silakan tekan tombol Kirim Laporan ke WhatsApp.");
+    const btn = document.getElementById("btn-submit");
+    btn.disabled = true;
+
+    const payload = {
+      kelas: kelas,
+      namaSiswa: s.nama,
+      statusNama: statusNama,
+      dapoNama: s.nama,
+      kkNama: inNama,
+      statusAlamat: statusAlamat,
+      dapoAlamat: s.alamat,
+      kkAlamat: inAlamat,
+      statusAyah: statusAyah,
+      dapoAyah: s.ayah,
+      kkAyah: inAyah,
+      statusIbu: statusIbu,
+      dapoIbu: s.ibu,
+      kkIbu: inIbu
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      statusBox.className = "save-status status-success";
+      statusBox.textContent = "✓ Data berhasil disimpan ke rekap sekolah! Silakan klik tombol WhatsApp di bawah untuk konfirmasi ke wali kelas.";
+      btn.disabled = false;
+    })
+    .catch(() => {
+      statusBox.className = "save-status status-error";
+      statusBox.textContent = "Gagal mengirim otomatis. Pastikan koneksi internet aktif lalu coba tekan tombol Cek & Simpan lagi.";
+      btn.disabled = false;
     });
   }
 </script>
