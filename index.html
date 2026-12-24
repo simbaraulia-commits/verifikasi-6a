@@ -9,71 +9,124 @@
     body {
       margin: 0;
       padding: 16px;
-      background-color: #f0f4f8;
+      background-color: #f0f6fc;
       color: #1e293b;
+      line-height: 1.5;
     }
     .container {
       max-width: 650px;
       margin: 0 auto;
       background: #ffffff;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(14, 116, 144, 0.08);
+      overflow: hidden;
     }
-    h1 {
-      font-size: 1.25rem;
+    .header {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: #ffffff;
+      padding: 24px 20px 20px 20px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 1.3rem;
       margin: 0 0 4px 0;
-      color: #0f766e;
-      text-align: center;
+      font-weight: 700;
+      letter-spacing: -0.2px;
     }
-    .subtitle {
-      font-size: 0.9rem;
-      text-align: center;
+    .header .subtitle {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      margin: 0;
+    }
+    .content {
+      padding: 20px;
+    }
+    /* Step Progress Bar */
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      position: relative;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
       color: #64748b;
-      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      transition: all 0.25s ease;
+    }
+    .step-item.active .step-circle {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px #e0f2fe;
+    }
+    .step-item.active {
+      color: #0369a1;
+    }
+    .step-item.done .step-circle {
+      background: #0ea5e9;
+      color: #ffffff;
+    }
+    .step-item.done {
+      color: #0284c7;
     }
     .info-box {
-      background: #e0f2fe;
+      background: #f0f9ff;
       border-left: 4px solid #0284c7;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
-    .save-status {
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 8px;
-      font-size: 0.88rem;
-      margin-top: 12px;
-      text-align: center;
-      font-weight: 600;
+      font-size: 0.87rem;
+      margin-bottom: 16px;
+      color: #0c4a6e;
     }
-    .status-loading { background: #e0f2fe; color: #0369a1; }
-    .status-success { background: #dcfce7; color: #15803d; }
-    .status-error { background: #fee2e2; color: #b91c1c; }
     label {
       display: block;
       font-weight: 600;
       font-size: 0.9rem;
       margin-top: 14px;
       margin-bottom: 6px;
+      color: #334155;
     }
     select, input[type="text"], textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: all 0.2s;
     }
     select:focus, input:focus, textarea:focus {
-      border-color: #0f766e;
+      border-color: #0284c7;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
     }
     textarea {
       resize: vertical;
-      min-height: 75px;
+      min-height: 78px;
     }
     .hint {
       font-size: 0.78rem;
@@ -82,53 +135,82 @@
     }
     button {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 16px;
-      transition: background 0.2s;
+      margin-top: 18px;
+      transition: all 0.2s;
     }
-    .btn-check { background-color: #0f766e; color: white; }
-    .btn-check:hover { background-color: #115e59; }
-    .btn-check:disabled { background-color: #94a3b8; cursor: not-allowed; }
-    .faq-result-box {
-      display: none;
-      text-align: center;
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: #475569;
-      background: #f8fafc;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px dashed #cbd5e1;
-      line-height: 1.5;
-    }
-    .faq-result-box a {
-      color: #0284c7;
-      font-weight: 600;
-      text-decoration: underline;
-    }
-    .btn-wa {
-      background-color: #16a34a;
+    .btn-check {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       color: white;
-      text-decoration: none;
-      display: none;
-      text-align: center;
-      padding: 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
     }
-    .btn-wa:hover { background-color: #15803d; }
+    .btn-check:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-check:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; transform: none; }
+    /* Save status + Spinner */
+    .save-status {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status-loading { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .status-success { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .status-error { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid #bae6fd;
+      border-top-color: #0284c7;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    /* Summary Banner */
+    .summary-banner {
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .summary-ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #a7f3d0;
+    }
+    .summary-sync {
+      background: #f0f9ff;
+      color: #0c4a6e;
+      border: 1.5px solid #bae6fd;
+    }
+    .summary-banner small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.82rem;
+      margin-top: 3px;
+      opacity: 0.9;
+    }
     #siswa-section, #form-section, #result-section { display: none; }
     .card {
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 12px;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
     }
     .card-ok { border-left: 5px solid #16a34a; background: #f0fdf4; }
     .card-diff { border-left: 5px solid #dc2626; background: #fef2f2; }
@@ -142,8 +224,8 @@
       align-items: center;
     }
     .badge {
-      font-size: 0.75rem;
-      padding: 2px 8px;
+      font-size: 0.74rem;
+      padding: 2px 9px;
       border-radius: 99px;
       color: white;
       font-weight: 600;
@@ -153,74 +235,132 @@
     .bg-empty { background: #d97706; }
     .compare { font-size: 0.86rem; line-height: 1.5; }
     .compare span.lbl { font-weight: 600; color: #475569; }
+    .btn-wa {
+      background-color: #16a34a;
+      color: white;
+      text-decoration: none;
+      display: none;
+      text-align: center;
+      padding: 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 16px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      transition: background 0.2s;
+    }
+    .btn-wa:hover { background-color: #15803d; }
+    .faq-result-box {
+      display: none;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: #475569;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+      line-height: 1.5;
+    }
+    .faq-result-box a {
+      color: #0284c7;
+      font-weight: 600;
+      text-decoration: underline;
+    }
     .footer-note {
       text-align: center;
       font-size: 0.78rem;
-      color: #94a3b8;
-      margin-top: 20px;
+      color: #64748b;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-top: 1px solid #e2e8f0;
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <h1>Verifikasi Data KK vs Dapodik</h1>
-  <div class="subtitle">Kelas 6 — SDI Al Adab (Persiapan Verval PD & Ijazah)</div>
-
-  <label for="kelas-select">1. Pilih Kelas Ananda</label>
-  <select id="kelas-select" onchange="pilihKelas()">
-    <option value="">-- Silakan Pilih Kelas --</option>
-    <option value="6A">Kelas 6A</option>
-    <option value="6B">Kelas 6B</option>
-    <option value="6C">Kelas 6C</option>
-    <option value="6D">Kelas 6D</option>
-  </select>
-
-  <div id="siswa-section">
-    <label for="siswa-select">2. Pilih Nama Siswa</label>
-    <select id="siswa-select" onchange="pilihSiswa()">
-      <option value="">-- Silakan Pilih Nama Ananda --</option>
-    </select>
+  <div class="header">
+    <h1>Verifikasi Data KK vs Dapodik</h1>
+    <p class="subtitle">Kelas 6 — SDI Al Adab (Persiapan Verval PD & Ijazah)</p>
   </div>
 
-  <div id="form-section">
-    <div class="info-box" style="margin-top: 16px;">
-      <strong>Petunjuk Pengisian:</strong><br>
-      Silakan isi seluruh kolom di bawah ini <strong>PERSIS</strong> sesuai yang tertera pada <strong>Kartu Keluarga (KK)</strong> (perhatikan ejaan, spasi, tanda titik/strip, RT/RW, desa/kelurahan, dan kecamatan).
+  <div class="content">
+    <!-- Indikator Langkah -->
+    <div class="steps">
+      <div class="step-item active" id="step-1">
+        <div class="step-circle">1</div>
+        <span>Pilih Siswa</span>
+      </div>
+      <div class="step-item" id="step-2">
+        <div class="step-circle">2</div>
+        <span>Isi Data KK</span>
+      </div>
+      <div class="step-item" id="step-3">
+        <div class="step-circle">3</div>
+        <span>Selesai</span>
+      </div>
     </div>
 
-    <label for="input-nama">Nama Lengkap Siswa (Sesuai KK)</label>
-    <input type="text" id="input-nama" placeholder="Nama lengkap sesuai KK">
+    <label for="kelas-select">🏫 Pilih Kelas Ananda</label>
+    <select id="kelas-select" onchange="pilihKelas()">
+      <option value="">-- Silakan Pilih Kelas --</option>
+      <option value="6A">Kelas 6A</option>
+      <option value="6B">Kelas 6B</option>
+      <option value="6C">Kelas 6C</option>
+      <option value="6D">Kelas 6D</option>
+    </select>
 
-    <label for="input-alamat">Alamat Lengkap (Sesuai KK)</label>
-    <textarea id="input-alamat" placeholder="Contoh: Perumahan Taman Raya Cikarang A4/16, RT 008/RW 005, Desa Sukaraya, Kec. Karang Bahagia, 17530"></textarea>
-    <div class="hint">Sertakan nama jalan/perumahan, blok/nomor, RT/RW, desa/kelurahan, kecamatan, dan kode pos.</div>
+    <div id="siswa-section">
+      <label for="siswa-select">👦 Pilih Nama Siswa</label>
+      <select id="siswa-select" onchange="pilihSiswa()">
+        <option value="">-- Silakan Pilih Nama Ananda --</option>
+      </select>
+    </div>
 
-    <label for="input-ayah">Nama Ayah Kandung (Sesuai KK)</label>
-    <input type="text" id="input-ayah" placeholder="Nama lengkap ayah sesuai KK">
+    <div id="form-section">
+      <div class="info-box" style="margin-top: 16px;">
+        <strong>Petunjuk Pengisian:</strong><br>
+        Isi seluruh kolom di bawah ini <strong>PERSIS</strong> seperti yang tertera pada <strong>Kartu Keluarga (KK)</strong> agar data Dapodik bisa disinkronkan dengan akurat.
+      </div>
 
-    <label for="input-ibu">Nama Ibu Kandung (Sesuai KK)</label>
-    <input type="text" id="input-ibu" placeholder="Nama lengkap ibu sesuai KK">
+      <label for="input-nama">👤 Nama Lengkap Siswa (Sesuai KK)</label>
+      <input type="text" id="input-nama" placeholder="Nama lengkap sesuai KK">
 
-    <button id="btn-submit" class="btn-check" onclick="cekDanSimpan()">Cek & Simpan Data ke Sekolah</button>
-  </div>
+      <label for="input-alamat">🏠 Alamat Lengkap (Sesuai KK)</label>
+      <textarea id="input-alamat" placeholder="Contoh: Perumahan Taman Raya Cikarang A4/16, RT 008/RW 005, Desa Sukaraya, Kec. Karang Bahagia, 17530"></textarea>
+      <div class="hint">Sertakan nama jalan/perumahan, blok/nomor, RT/RW, desa/kelurahan, kecamatan, dan kode pos.</div>
 
-  <div id="result-section">
-    <div id="save-status" class="save-status status-loading">Menyimpan data ke rekap sekolah...</div>
+      <label for="input-ayah">👨 Nama Ayah Kandung (Sesuai KK)</label>
+      <input type="text" id="input-ayah" placeholder="Nama lengkap ayah sesuai KK">
 
-    <h3 style="margin: 18px 0 6px 0; font-size: 1.05rem;">Hasil Pengecekan:</h3>
-    <div id="cards-container"></div>
+      <label for="input-ibu">👩 Nama Ibu Kandung (Sesuai KK)</label>
+      <input type="text" id="input-ibu" placeholder="Nama lengkap ibu sesuai KK">
 
-    <a id="wa-link" class="btn-wa" href="#" target="_blank" onclick="tampilkanFaqSetelahWa()">Konfirmasi ke WhatsApp Wali Kelas</a>
+      <button id="btn-submit" class="btn-check" onclick="cekDanSimpan()">Cek & Simpan Data ke Sekolah</button>
+    </div>
 
-    <div id="faq-box" class="faq-result-box">
-      Ada data berwarna <strong>Merah / Oranye</strong>? Tidak perlu panik.<br>
-      <a href="faq.html" target="_blank">Baca penjelasan & solusinya di halaman FAQ →</a>
+    <div id="result-section">
+      <div id="save-status" class="save-status status-loading">
+        <div class="spinner"></div>
+        <span>Menyimpan data ke rekap sekolah... Mohon tunggu.</span>
+      </div>
+
+      <div id="summary-banner" class="summary-banner" style="display: none;"></div>
+
+      <h3 style="margin: 18px 0 6px 0; font-size: 0.98rem; color: #334155;">Rincian Hasil Pencocokan:</h3>
+      <div id="cards-container"></div>
+
+      <a id="wa-link" class="btn-wa" href="#" target="_blank" onclick="tampilkanFaqSetelahWa()">✅ Konfirmasi ke WhatsApp Wali Kelas</a>
+
+      <div id="faq-box" class="faq-result-box">
+        Ada data berwarna <strong>Merah / Oranye</strong>? Tidak perlu panik.<br>
+        <a href="faq.html" target="_blank">Baca penjelasan & solusinya di halaman FAQ →</a>
+      </div>
     </div>
   </div>
 
   <div class="footer-note">
-    Aman & privat: Aplikasi ini tidak menyimpan NIK atau Nomor KK.
+    🔒 Aman & privat: Aplikasi ini tidak meminta atau menyimpan NIK maupun Nomor KK.
   </div>
 </div>
 
@@ -354,6 +494,15 @@
     ]
   };
 
+  function setStep(activeStep) {
+    for (let i = 1; i <= 3; i++) {
+      const el = document.getElementById("step-" + i);
+      el.classList.remove("active", "done");
+      if (i < activeStep) el.classList.add("done");
+      else if (i === activeStep) el.classList.add("active");
+    }
+  }
+
   function pilihKelas() {
     const kelas = document.getElementById("kelas-select").value;
     const siswaSelect = document.getElementById("siswa-select");
@@ -361,6 +510,7 @@
 
     document.getElementById("form-section").style.display = "none";
     document.getElementById("result-section").style.display = "none";
+    setStep(1);
 
     if (kelas && dataDapodik[kelas]) {
       dataDapodik[kelas].forEach((s, idx) => {
@@ -383,7 +533,13 @@
     document.getElementById("input-ayah").value = "";
     document.getElementById("input-ibu").value = "";
 
-    document.getElementById("form-section").style.display = val === "" ? "none" : "block";
+    if (val === "") {
+      document.getElementById("form-section").style.display = "none";
+      setStep(1);
+    } else {
+      document.getElementById("form-section").style.display = "block";
+      setStep(2);
+    }
   }
 
   function norm(str) {
@@ -446,14 +602,29 @@
 
     const waLink = document.getElementById("wa-link");
     const faqBox = document.getElementById("faq-box");
+    const summaryBanner = document.getElementById("summary-banner");
     waLink.style.display = "none";
     faqBox.style.display = "none";
+    summaryBanner.style.display = "none";
 
     document.getElementById("cards-container").innerHTML = "";
     const statusNama = cekField("Nama Lengkap Siswa", s.nama, inNama, false);
     const statusAlamat = cekField("Alamat Lengkap", s.alamat, inAlamat, false);
     const statusAyah = cekField("Nama Ayah", s.ayah, inAyah, true);
     const statusIbu = cekField("Nama Ibu", s.ibu, inIbu, false);
+
+    // Hitung jumlah data yang perlu disinkronkan
+    const allStatus = [statusNama, statusAlamat, statusAyah, statusIbu];
+    const countSync = allStatus.filter(st => st !== "Sesuai").length;
+
+    if (countSync === 0) {
+      summaryBanner.className = "summary-banner summary-ok";
+      summaryBanner.innerHTML = `✅ 4/4 Data Sudah Sinkron<small>Semua isian KK sama persis dengan data Dapodik.</small>`;
+    } else {
+      summaryBanner.className = "summary-banner summary-sync";
+      summaryBanner.innerHTML = `ℹ️ ${countSync} Data Siap Disinkronkan Sekolah<small>Ayah/Bunda tidak perlu panik. Data sudah masuk dan akan disinkronkan oleh operator.</small>`;
+    }
+    summaryBanner.style.display = "block";
 
     const waNum = WA_WALAS[kelas];
     const pesanWa =
@@ -470,9 +641,10 @@ https://simbaraulia-commits.github.io/verifikasi-kelas6/faq.html
 
     const statusBox = document.getElementById("save-status");
     statusBox.className = "save-status status-loading";
-    statusBox.textContent = "Menyimpan data ke rekap Google Sheets... Mohon tunggu sebentar.";
+    statusBox.innerHTML = `<div class="spinner"></div><span>Menyimpan data ke rekap Google Sheets... Mohon tunggu sebentar.</span>`;
     document.getElementById("result-section").style.display = "block";
     document.getElementById("result-section").scrollIntoView({ behavior: "smooth" });
+    setStep(3);
 
     const btn = document.getElementById("btn-submit");
     btn.disabled = true;
@@ -502,7 +674,7 @@ https://simbaraulia-commits.github.io/verifikasi-kelas6/faq.html
     })
     .then(() => {
       statusBox.className = "save-status status-success";
-      statusBox.textContent = "✓ Data berhasil disimpan ke rekap sekolah! Silakan klik tombol WhatsApp di bawah untuk konfirmasi ke wali kelas.";
+      statusBox.textContent = "✓ Data berhasil disimpan ke rekap sekolah! Silakan klik tombol WhatsApp di bawah untuk konfirmasi.";
       waLink.style.display = "block";
       btn.disabled = false;
     })
